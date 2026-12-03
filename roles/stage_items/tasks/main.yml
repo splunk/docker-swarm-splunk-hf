@@ -16,7 +16,7 @@
   loop_control:
     loop_var: stage_item
     label: "{{ stage_item.dest }}"
-  when: "stage_item.condition|default(True)"
+  when: "(stage_item.condition | default(true)) is truthy"
 
 - name: create staging_path directory
   file:
@@ -40,4 +40,4 @@
     # but explicitly setting label to prevent unexpected sensitive-value discloser
     # if in the future ansible _does_ print a label for include_tasks
     label: redacted
-  when: "stage_item.condition|default(True)"
+  when: "(stage_item.condition | default(true)) is truthy"
